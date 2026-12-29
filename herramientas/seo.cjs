@@ -32,7 +32,7 @@ function seoBlock(lang) {
     name: 'Rodrigo Rodelo Advanced Dentistry',
     description: TRANSLATIONS[lang]['meta.description'],
     telephone: '+573011273406',
-    address: { '@type': 'PostalAddress', streetAddress: 'Edificio City Bank, piso 4, consultorio 4A', addressLocality: 'Cartagena', addressCountry: 'CO' },
+    address: { '@type': 'PostalAddress', streetAddress: 'Calle 35 # 8B-05, Edificio City Bank, piso 4, consultorio 4A', addressLocality: 'Cartagena', addressCountry: 'CO' },
     openingHoursSpecification: [
       { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '18:00' },
       { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '08:00', closes: '12:00' }
