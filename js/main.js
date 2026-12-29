@@ -29,6 +29,42 @@
     }
   });
 
+  /* Desplazamiento suave: la duración crece con la distancia, entre 0,8 y 1,8 s. */
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let scrollId = 0;
+  function scrollToSection(section) {
+    const id = ++scrollId;
+    const start = scrollY;
+    const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    // Se recalcula en cada cuadro por si una imagen cambia el alto de la página.
+    const target = () => Math.max(0, Math.min(
+      section.getBoundingClientRect().top + scrollY - offset,
+      document.documentElement.scrollHeight - innerHeight
+    ));
+    const duration = Math.min(1800, 800 + Math.abs(target() - start) * 0.25);
+    const ease = (x) => (1 - Math.cos(Math.PI * x)) / 2;
+    let begin = null;
+    function step(now) {
+      if (id !== scrollId) return;
+      begin ??= now;
+      const progress = Math.min(1, (now - begin) / duration);
+      scrollTo({ top: start + (target() - start) * ease(progress), behavior: 'instant' });
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  // Si la persona toca o mueve la página, la animación se detiene.
+  ['wheel', 'touchstart', 'keydown'].forEach((type) => addEventListener(type, () => { scrollId += 1; }, { passive: true }));
+  $$('a[href^="#"]:not(.skip-link)').forEach((link) => link.addEventListener('click', (event) => {
+    const section = $(link.getAttribute('href'));
+    if (!section || reducedMotion.matches || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    history.pushState(null, '', link.getAttribute('href'));
+    section.tabIndex = -1;
+    section.focus({ preventScroll: true });
+    scrollToSection(section);
+  }));
+
   /* Galería */
   const gallery = $('#galeria');
   const failed = new Set();
