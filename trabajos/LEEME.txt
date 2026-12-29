@@ -1,0 +1,7 @@
+Copia aquí las fotos de los trabajos realizados (JPG, PNG o WebP).
+
+Después abre js/gallery.js y escribe el nombre de cada archivo en "foto".
+Para comparar antes y después, usa "antes" y "despues" con dos fotos del mismo tamaño y encuadre.
+En js/gallery.js hay un ejemplo.
+Recomendado: fotos horizontales, de unos 1600 px de ancho y menos de 500 KB.
+Publica solo fotos autorizadas por el paciente.
