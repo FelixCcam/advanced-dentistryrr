@@ -1,9 +1,9 @@
 /*
   Prepara la página para buscadores.
-    node herramientas/seo.cjs                        actualiza en/index.html
+    node herramientas/seo.cjs                        actualiza en/index.html y en/version-2.html
     node herramientas/seo.cjs https://midominio.com  además agrega las etiquetas
                                                      que dependen del dominio
-  Ejecutar de nuevo tras cambiar index.html, js/translations.js o el dominio.
+  Ejecutar de nuevo tras cambiar index.html, version-2.html, js/translations.js o el dominio.
 */
 const fs = require('fs');
 const path = require('path');
@@ -58,7 +58,7 @@ function withSeo(html, lang) {
   return html.replace(pattern, () => seoBlock(lang));
 }
 
-function toEnglish(html) {
+function toEnglish(html, page) {
   const t = (key) => {
     if (!(key in TRANSLATIONS.en)) throw new Error(`Falta la traducción: ${key}`);
     return escape(TRANSLATIONS.en[key]);
@@ -68,20 +68,23 @@ function toEnglish(html) {
     tag.replace(new RegExp(`(\\s${attribute}=")[^"]*`), (_, start) => start + t(key)));
   html = html.replace(/(src|href)="(RodrigoRodelo-imagenes|css|js)\//g, '$1="../$2/');
   html = replaceOnce(html, '<html lang="es">', '<html lang="en">');
-  html = replaceOnce(html, 'href="index.html" lang="es" hreflang="es" aria-label="Español" aria-current="true"', 'href="../index.html" lang="es" hreflang="es" aria-label="Español"');
-  html = replaceOnce(html, 'href="en/index.html" lang="en" hreflang="en" aria-label="English"', 'href="index.html" lang="en" hreflang="en" aria-label="English" aria-current="true"');
-  html = replaceOnce(html, 'og:locale" content="es_CO"', 'og:locale" content="en_US"');
-  html = replaceOnce(html, 'og:locale:alternate" content="en_US"', 'og:locale:alternate" content="es_CO"');
+  html = replaceOnce(html, `href="${page}" lang="es" hreflang="es" aria-label="Español" aria-current="true"`, `href="../${page}" lang="es" hreflang="es" aria-label="Español"`);
+  html = replaceOnce(html, `href="en/${page}" lang="en" hreflang="en" aria-label="English"`, `href="${page}" lang="en" hreflang="en" aria-label="English" aria-current="true"`);
   html = replaceOnce(html, '&amp;hl=es&amp;', '&amp;hl=en&amp;');
-  html = replaceOnce(html, 'aria-label="Abrir menú"', `aria-label="${t('menu.open')}"`);
+  if (page === 'index.html') {
+    html = replaceOnce(html, 'og:locale" content="es_CO"', 'og:locale" content="en_US"');
+    html = replaceOnce(html, 'og:locale:alternate" content="en_US"', 'og:locale:alternate" content="es_CO"');
+    html = replaceOnce(html, 'aria-label="Abrir menú"', `aria-label="${t('menu.open')}"`);
+  }
   return replaceOnce(html, '<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- Generado por herramientas/seo.cjs. No editar a mano. -->');
 }
 
 const spanish = fs.readFileSync(file('index.html'), 'utf8');
-const english = withSeo(toEnglish(spanish), 'en');
+const english = withSeo(toEnglish(spanish, 'index.html'), 'en');
 fs.mkdirSync(file('en'), { recursive: true });
 fs.writeFileSync(file('index.html'), withSeo(spanish, 'es'));
 fs.writeFileSync(file('en/index.html'), english);
+fs.writeFileSync(file('en/version-2.html'), toEnglish(fs.readFileSync(file('version-2.html'), 'utf8'), 'version-2.html'));
 
 if (site) {
   const alternates = `<xhtml:link rel="alternate" hreflang="es" href="${site}"/><xhtml:link rel="alternate" hreflang="en" href="${site}en/"/>`;

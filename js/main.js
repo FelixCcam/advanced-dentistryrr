@@ -20,14 +20,18 @@
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.setAttribute('aria-label', t(open ? 'menu.close' : 'menu.open'));
   }
-  menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
-  menu.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menu.classList.contains('is-open')) {
-      setMenu(false);
-      menuButton.focus();
-    }
-  });
+  // version-2.html no tiene menú.
+  if (menu) {
+    menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+    menu.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+    setMenu(false);
+  }
 
   /* Desplazamiento suave: la duración crece con la distancia, entre 0,8 y 1,8 s. */
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -257,6 +261,5 @@
     node.setAttribute(attribute, t(key));
   });
   $$('[data-whatsapp]').forEach((link) => { link.href = whatsappUrl(t('whatsapp.greeting')); });
-  setMenu(false);
   renderGallery();
 })();
