@@ -8,30 +8,8 @@
   // Cada idioma tiene su propia página: index.html y en/index.html.
   const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
   const root = lang === 'en' ? '../' : '';
-  let filter = 'todos';
   const t = (key) => TRANSLATIONS[lang][key] ?? key;
   const whatsappUrl = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
-
-  /* Menú */
-  const menu = $('#menu');
-  const menuButton = $('.menu-button');
-  function setMenu(open) {
-    menu.classList.toggle('is-open', open);
-    menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', t(open ? 'menu.close' : 'menu.open'));
-  }
-  // version-2.html no tiene menú.
-  if (menu) {
-    menuButton.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
-    menu.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false); });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && menu.classList.contains('is-open')) {
-        setMenu(false);
-        menuButton.focus();
-      }
-    });
-    setMenu(false);
-  }
 
   /* Desplazamiento suave: la duración crece con la distancia, entre 0,8 y 1,8 s. */
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -73,7 +51,6 @@
   const gallery = $('#galeria');
   const failed = new Set();
   const hasPhoto = (work) => Boolean(work.foto) && !failed.has(work);
-  const visibleWorks = () => WORKS.filter((work) => filter === 'todos' || work.categoria === filter);
   const hasComparison = (work) => Boolean(work.antes && work.despues) && !failed.has(work);
   const filePath = (name) => `${root}trabajos/${encodeURIComponent(name)}`;
   const photoPath = (work) => filePath(work.foto);
@@ -158,16 +135,8 @@
   }
 
   function renderGallery() {
-    const works = visibleWorks();
-    gallery.replaceChildren(...works.map(renderWork));
-    $('#galeria-vacia').hidden = works.length > 0;
+    gallery.replaceChildren(...WORKS.map(renderWork));
   }
-
-  $$('[data-filter]').forEach((button) => button.addEventListener('click', () => {
-    filter = button.dataset.filter;
-    $$('[data-filter]').forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
-    renderGallery();
-  }));
 
   /* Visor */
   const viewer = $('#visor');
@@ -180,7 +149,7 @@
     $('#visor-foto').src = photoPath(work);
     $('#visor-foto').alt = caption;
     $('#visor-titulo').textContent = caption;
-    const single = visibleWorks().filter(hasPhoto).length < 2;
+    const single = WORKS.filter(hasPhoto).length < 2;
     $('.viewer__prev').hidden = single;
     $('.viewer__next').hidden = single;
   }
@@ -189,7 +158,7 @@
     viewer.showModal();
   }
   function move(step) {
-    const works = visibleWorks().filter(hasPhoto);
+    const works = WORKS.filter(hasPhoto);
     if (works.length < 2) return;
     showInViewer(works[(works.indexOf(current) + step + works.length) % works.length]);
   }

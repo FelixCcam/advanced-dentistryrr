@@ -1,4 +1,4 @@
-// Comportamiento propio de version-2.html. Se carga después de main.js.
+// Comportamiento visual de la página. Se carga después de main.js.
 (() => {
   'use strict';
 
@@ -12,7 +12,7 @@
   function setTheme(light) {
     if (light) page.dataset.theme = 'light';
     else delete page.dataset.theme;
-    themeButton.setAttribute('aria-label', texts[light ? 'v2.theme.dark' : 'v2.theme.light']);
+    themeButton.setAttribute('aria-label', texts[light ? 'theme.dark' : 'theme.light']);
     $('meta[name="theme-color"]').content = light ? '#F0F4F7' : '#0C1A25';
   }
   themeButton.addEventListener('click', () => {
@@ -59,7 +59,7 @@
   slides.forEach((_, i) => {
     const dot = document.createElement('button');
     dot.type = 'button';
-    dot.setAttribute('aria-label', `${texts['v2.work.go']} ${i + 1}`);
+    dot.setAttribute('aria-label', `${texts['work.go']} ${i + 1}`);
     dot.addEventListener('click', () => show(i));
     dots.append(dot);
   });

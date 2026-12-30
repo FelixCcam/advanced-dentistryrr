@@ -1,9 +1,9 @@
 /*
   Prepara la página para buscadores.
-    node herramientas/seo.cjs                        actualiza en/index.html y en/version-2.html
+    node herramientas/seo.cjs                        actualiza en/index.html
     node herramientas/seo.cjs https://midominio.com  además agrega las etiquetas
                                                      que dependen del dominio
-  Ejecutar de nuevo tras cambiar index.html, version-2.html, css, js, js/translations.js o el dominio.
+  Ejecutar de nuevo tras cambiar index.html, css, js, js/translations.js o el dominio.
 */
 const fs = require('fs');
 const path = require('path');
@@ -45,11 +45,11 @@ function seoBlock(lang) {
   };
   const page = lang === 'en' ? `${site}en/` : site;
   const tags = site ? [
-    `<link rel="canonical" href="${page}">`,
+    `<link rel="canonical" href="index.html">`,
     `<link rel="alternate" hreflang="es" href="${site}">`,
     `<link rel="alternate" hreflang="en" href="${site}en/">`,
     `<link rel="alternate" hreflang="x-default" href="${site}">`,
-    `<meta property="og:url" content="${page}">`,
+    `<meta property="og:url" content="index.html">`,
     `<meta property="og:image" content="${site}RodrigoRodelo-imagenes/guia-de-marca/copia-de-guia-de-marca-rodrigo-rodelo_portada-redes.png">`
   ] : ['<meta name="robots" content="noindex">']; // Sin dominio es una versión de pruebas: se oculta de Google.
   tags.push(`<script type="application/ld+json">${JSON.stringify(business).replace(/</g, '\\u003c')}</script>`);
@@ -61,7 +61,7 @@ function withSeo(html, lang) {
   return html.replace(pattern, () => seoBlock(lang));
 }
 
-function toEnglish(html, page) {
+function toEnglish(html) {
   const t = (key) => {
     if (!(key in TRANSLATIONS.en)) throw new Error(`Falta la traducción: ${key}`);
     return escape(TRANSLATIONS.en[key]);
@@ -71,14 +71,11 @@ function toEnglish(html, page) {
     tag.replace(new RegExp(`(\\s${attribute}=")[^"]*`), (_, start) => start + t(key)));
   html = html.replace(/(src|href)="(RodrigoRodelo-imagenes|css|js)\//g, '$1="../$2/');
   html = replaceOnce(html, '<html lang="es">', '<html lang="en">');
-  html = replaceOnce(html, `href="${page}" lang="es" hreflang="es" aria-label="Español" aria-current="true"`, `href="../${page}" lang="es" hreflang="es" aria-label="Español"`);
-  html = replaceOnce(html, `href="en/${page}" lang="en" hreflang="en" aria-label="English"`, `href="${page}" lang="en" hreflang="en" aria-label="English" aria-current="true"`);
+  html = replaceOnce(html, `href="index.html" lang="es" hreflang="es" aria-label="Español" aria-current="true"`, `href="../index.html" lang="es" hreflang="es" aria-label="Español"`);
+  html = replaceOnce(html, `href="en/index.html" lang="en" hreflang="en" aria-label="English"`, `href="index.html" lang="en" hreflang="en" aria-label="English" aria-current="true"`);
   html = replaceOnce(html, '&amp;hl=es&amp;', '&amp;hl=en&amp;');
-  if (page === 'index.html') {
-    html = replaceOnce(html, 'og:locale" content="es_CO"', 'og:locale" content="en_US"');
-    html = replaceOnce(html, 'og:locale:alternate" content="en_US"', 'og:locale:alternate" content="es_CO"');
-    html = replaceOnce(html, 'aria-label="Abrir menú"', `aria-label="${t('menu.open')}"`);
-  }
+  html = replaceOnce(html, 'og:locale" content="es_CO"', 'og:locale" content="en_US"');
+  html = replaceOnce(html, 'og:locale:alternate" content="en_US"', 'og:locale:alternate" content="es_CO"');
   return replaceOnce(html, '<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- Generado por herramientas/seo.cjs. No editar a mano. -->');
 }
 
@@ -92,13 +89,10 @@ function withVersions(html) {
 }
 
 const spanish = withVersions(fs.readFileSync(file('index.html'), 'utf8'));
-const alternate = withVersions(fs.readFileSync(file('version-2.html'), 'utf8'));
-const english = withSeo(toEnglish(spanish, 'index.html'), 'en');
+const english = withSeo(toEnglish(spanish), 'en');
 fs.mkdirSync(file('en'), { recursive: true });
 fs.writeFileSync(file('index.html'), withSeo(spanish, 'es'));
 fs.writeFileSync(file('en/index.html'), english);
-fs.writeFileSync(file('en/version-2.html'), toEnglish(alternate, 'version-2.html'));
-fs.writeFileSync(file('version-2.html'), alternate);
 
 if (site) {
   const alternates = `<xhtml:link rel="alternate" hreflang="es" href="${site}"/><xhtml:link rel="alternate" hreflang="en" href="${site}en/"/>`;
