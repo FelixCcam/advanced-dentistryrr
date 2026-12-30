@@ -87,7 +87,8 @@
     entry.target.classList.add('is-seen');
     observer.unobserve(entry.target);
   }), { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.band').forEach((section) => {
+  // El mapa queda fuera: un iframe dentro de un bloque animado puede salir en blanco en algunos teléfonos.
+  document.querySelectorAll('.band:not(#contacto)').forEach((section) => {
     section.classList.add('will-reveal');
     observer.observe(section);
   });
