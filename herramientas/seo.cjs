@@ -28,7 +28,7 @@ function seoBlock(lang) {
   const business = {
     '@context': 'https://schema.org',
     '@type': 'Dentist',
-    ...(site && { '@id': `${site}#consultorio`, url: site, logo: `${site}RodrigoRodelo-imagenes/colores.png`, image: `${site}RodrigoRodelo-imagenes/colores.png` }),
+    ...(site && { '@id': `${site}#consultorio`, url: site, logo: `${site}RodrigoRodelo-imagenes/guia-de-marca/copia-de-guia-de-marca-rodrigo-rodelo_icono.png`, image: `${site}RodrigoRodelo-imagenes/guia-de-marca/copia-de-guia-de-marca-rodrigo-rodelo_portada-redes.png` }),
     name: 'Rodrigo Rodelo Advanced Dentistry',
     description: TRANSLATIONS[lang]['meta.description'],
     telephone: '+573011273406',
@@ -47,7 +47,7 @@ function seoBlock(lang) {
     `<link rel="alternate" hreflang="en" href="${site}en/">`,
     `<link rel="alternate" hreflang="x-default" href="${site}">`,
     `<meta property="og:url" content="${page}">`,
-    `<meta property="og:image" content="${site}RodrigoRodelo-imagenes/colores.png">`
+    `<meta property="og:image" content="${site}RodrigoRodelo-imagenes/guia-de-marca/copia-de-guia-de-marca-rodrigo-rodelo_portada-redes.png">`
   ] : ['<meta name="robots" content="noindex">']; // Sin dominio es una versión de pruebas: se oculta de Google.
   tags.push(`<script type="application/ld+json">${JSON.stringify(business).replace(/</g, '\\u003c')}</script>`);
   return `<!-- SEO:inicio (lo escribe herramientas/seo.cjs) -->\n  ${tags.join('\n  ')}\n  <!-- SEO:fin -->`;
