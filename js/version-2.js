@@ -6,6 +6,22 @@
   const texts = TRANSLATIONS[document.documentElement.lang === 'en' ? 'en' : 'es'];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Fondo claro u oscuro: se recuerda para la próxima visita y para el otro idioma. */
+  const page = document.documentElement;
+  const themeButton = $('.theme');
+  function setTheme(light) {
+    if (light) page.dataset.theme = 'light';
+    else delete page.dataset.theme;
+    themeButton.setAttribute('aria-label', texts[light ? 'v2.theme.dark' : 'v2.theme.light']);
+    $('meta[name="theme-color"]').content = light ? '#F0F4F7' : '#0C1A25';
+  }
+  themeButton.addEventListener('click', () => {
+    const light = page.dataset.theme !== 'light';
+    setTheme(light);
+    try { localStorage.setItem('fondo', light ? 'claro' : 'oscuro'); } catch { /* Navegación privada: solo dura esta visita. */ }
+  });
+  setTheme(page.dataset.theme === 'light');
+
   /* Formulario en ventana. Sin JavaScript, el botón abre WhatsApp directamente. */
   const booking = $('#agenda');
   $('[data-book]').addEventListener('click', (event) => {

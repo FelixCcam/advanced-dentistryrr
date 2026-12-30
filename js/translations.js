@@ -3,7 +3,7 @@
 // Después ejecuta herramientas/seo.cjs para actualizar en/index.html.
 const TRANSLATIONS = {
   es: {
-    'meta.title': 'Odontólogo en Cartagena | Rodrigo Rodelo Advanced Dentistry',
+    'meta.title': 'Odontólogo en Cartagena | Advanced Dentistry Rodrigo Rodelo',
     'meta.description': 'Odontólogo en Cartagena, Colombia: estética dental, implantes, ortodoncia y odontología general. Atención en español e inglés. Agenda por WhatsApp.',
     'skip': 'Saltar al contenido',
     'nav.label': 'Principal',
@@ -83,7 +83,7 @@ const TRANSLATIONS = {
     'privacy.google': 'El mapa y la tipografía se cargan desde Google, que puede recibir datos técnicos como tu dirección IP.',
     'privacy.contact': 'Para consultar, corregir o eliminar los datos que hayas enviado, escribe por WhatsApp al +57 301 127 3406.',
     // Textos propios de version-2.html
-    'v2.meta': 'Rodrigo Rodelo Advanced Dentistry | Odontólogo en Cartagena',
+    'v2.meta': 'Advanced Dentistry Rodrigo Rodelo | Odontólogo en Cartagena',
     'v2.hero.a': 'Tu sonrisa,',
     'v2.hero.b': 'cuidada en cada detalle',
     'v2.city': 'La Heroica te espera',
@@ -111,10 +111,13 @@ const TRANSLATIONS = {
     'v2.place.a': 'Aquí',
     'v2.place.b': 'te esperamos',
     'v2.end.a': 'Tu sonrisa te está esperando',
-    'v2.end.b': 'en Cartagena'
+    'v2.end.b': 'en Cartagena',
+    'v2.theme.light': 'Usar fondo claro',
+    'v2.theme.dark': 'Usar fondo oscuro',
+    'v2.privacy.theme': 'La página recuerda en tu navegador si elegiste fondo claro u oscuro.'
   },
   en: {
-    'meta.title': 'Dentist in Cartagena, Colombia | Rodrigo Rodelo Advanced Dentistry',
+    'meta.title': 'Dentist in Cartagena, Colombia | Advanced Dentistry Rodrigo Rodelo',
     'meta.description': 'Dentist in Cartagena, Colombia: cosmetic dentistry, dental implants, orthodontics and general dentistry. English spoken. Book on WhatsApp.',
     'skip': 'Skip to content',
     'nav.label': 'Main',
@@ -194,7 +197,7 @@ const TRANSLATIONS = {
     'privacy.google': 'The map and the font are loaded from Google, which may receive technical data such as your IP address.',
     'privacy.contact': 'To access, correct or delete data you have sent, message us on WhatsApp at +57 301 127 3406.',
     // Textos propios de version-2.html
-    'v2.meta': 'Rodrigo Rodelo Advanced Dentistry | Dentist in Cartagena, Colombia',
+    'v2.meta': 'Advanced Dentistry Rodrigo Rodelo | Dentist in Cartagena, Colombia',
     'v2.hero.a': 'Your smile,',
     'v2.hero.b': 'cared for in every detail',
     'v2.city': 'The walled city awaits you',
@@ -222,6 +225,9 @@ const TRANSLATIONS = {
     'v2.place.a': 'This is',
     'v2.place.b': 'where you will find us',
     'v2.end.a': 'Your smile is waiting for you',
-    'v2.end.b': 'in Cartagena'
+    'v2.end.b': 'in Cartagena',
+    'v2.theme.light': 'Use light background',
+    'v2.theme.dark': 'Use dark background',
+    'v2.privacy.theme': 'The page remembers in your browser whether you chose a light or dark background.'
   }
 };

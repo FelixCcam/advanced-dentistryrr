@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="v2.meta">Rodrigo Rodelo Advanced Dentistry | Dentist in Cartagena, Colombia</title>
+  <title data-i18n="v2.meta">Advanced Dentistry Rodrigo Rodelo | Dentist in Cartagena, Colombia</title>
   <!-- Propuesta alterna de index.html: se oculta de Google para no duplicar contenido. -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0C1A25">
@@ -13,18 +13,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,500;0,600;1,300&display=swap">
   <link rel="stylesheet" href="../css/styles.css?v=03ab9a1b">
-  <link rel="stylesheet" href="../css/version-2.css?v=fb95b0bb">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="../css/version-2.css?v=e83a3627">
+  <script>
+    document.documentElement.classList.add('js');
+    // Antes de pintar la página, para que no parpadee el fondo oscuro.
+    try { if (localStorage.getItem('fondo') === 'claro') document.documentElement.dataset.theme = 'light'; } catch {}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#contenido" data-i18n="skip">Skip to content</a>
 
   <header class="top">
-    <a href="#inicio" aria-label="Rodrigo Rodelo Advanced Dentistry"><img src="../RodrigoRodelo-imagenes/guia-de-marca/copia-de-guia-de-marca-rodrigo-rodelo_logo-horizontal-claro.svg" alt="" width="507" height="156"></a>
+    <a href="#inicio" aria-label="Advanced Dentistry Rodrigo Rodelo"><img class="on-dark" src="../RodrigoRodelo-imagenes/guia-de-marca/copia-de-guia-de-marca-rodrigo-rodelo_logo-horizontal-claro.svg" alt="" width="507" height="156"><img class="on-light" src="../RodrigoRodelo-imagenes/guia-de-marca/copia-de-guia-de-marca-rodrigo-rodelo_logo-horizontal-oscuro.svg" alt="" width="507" height="156"></a>
     <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
       <a href="../version-2.html" lang="es" hreflang="es" aria-label="Español">ES</a>
       <a href="version-2.html" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a>
     </div>
+    <button class="theme" type="button" aria-label="Use light background" data-i18n-attr="aria-label:v2.theme.light">
+      <svg class="line-icon on-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zM12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg>
+      <svg class="line-icon on-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg>
+    </button>
   </header>
 
   <main id="contenido">
@@ -34,7 +42,7 @@
            <video src="../RodrigoRodelo-imagenes/video.mp4" autoplay muted loop playsinline controls></video> -->
       <div class="stage">
         <svg class="stage__lines" viewBox="0 0 100 112" aria-hidden="true"><rect x="18" y="18" width="64" height="64" rx="10" transform="rotate(45 50 50)"/><rect x="18" y="30" width="64" height="64" rx="10" transform="rotate(45 50 62)"/></svg>
-        <img src="../RodrigoRodelo-imagenes/guia-de-marca/copia-de-guia-de-marca-rodrigo-rodelo_logo-vertical-claro.svg" alt="Rodrigo Rodelo Advanced Dentistry" width="362" height="232">
+        <img class="on-dark" src="../RodrigoRodelo-imagenes/guia-de-marca/copia-de-guia-de-marca-rodrigo-rodelo_logo-vertical-claro.svg" alt="Advanced Dentistry Rodrigo Rodelo" width="362" height="232"><img class="on-light" src="../RodrigoRodelo-imagenes/guia-de-marca/copia-de-guia-de-marca-rodrigo-rodelo_logo-vertical-oscuro.svg" alt="Advanced Dentistry Rodrigo Rodelo" width="362" height="232">
       </div>
       <p data-i18n="hero.text">Cosmetic dentistry, implants, orthodontics and general dentistry in Cartagena.</p>
     </section>
@@ -152,13 +160,13 @@
       <div class="wrap">
         <h2 class="headline"><span data-i18n="v2.place.a">This is</span> <em data-i18n="v2.place.b">where you will find us</em></h2>
         <div class="place">
-          <iframe class="map" id="mapa" src="https://www.google.com/maps?q=Edificio%20City%20Bank%2C%20Cartagena%2C%20Colombia&amp;z=17&amp;hl=en&amp;output=embed" title="Location map" data-i18n-attr="title:contact.map" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <iframe class="map" id="mapa" src="https://www.google.com/maps?q=Advanced%20Dentistry%20Rodrigo%20Rodelo%2C%20Cartagena&amp;z=17&amp;hl=en&amp;output=embed" title="Location map" data-i18n-attr="title:contact.map" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           <dl class="details place__card">
             <div>
               <dt data-i18n="contact.address">Address</dt>
               <dd>
                 <address>Calle 35 # 8B-05<br><span data-i18n="contact.building">City Bank Building, 4th floor, office 4A</span><br>Cartagena, Colombia</address>
-                <a href="https://www.google.com/maps/search/?api=1&amp;query=Edificio%20City%20Bank%2C%20Cartagena%2C%20Colombia" target="_blank" rel="noopener" data-i18n="contact.directions">Get directions</a>
+                <a href="https://www.google.com/maps?cid=6374489643559873780" target="_blank" rel="noopener" data-i18n="contact.directions">Get directions</a>
               </dd>
             </div>
             <div>
@@ -211,7 +219,7 @@
   <footer class="bottom">
     <a class="footer__social" href="https://www.instagram.com/advanced_dentistryrr/" target="_blank" rel="noopener">Instagram: @advanced_dentistryrr</a>
     <button class="link-button" type="button" data-privacy data-i18n="privacy.open">Privacy notice</button>
-    <p>Rodrigo Rodelo Advanced Dentistry</p>
+    <p>Advanced Dentistry Rodrigo Rodelo</p>
   </footer>
 
   <a class="book" data-book data-whatsapp href="https://wa.me/573011273406" target="_blank" rel="noopener">
@@ -278,6 +286,7 @@
     <p data-i18n="privacy.whatsapp">If you send the message, the office receives it through WhatsApp, a service with its own privacy policy. Avoid including detailed medical information.</p>
     <p data-i18n="privacy.google">The map and the font are loaded from Google, which may receive technical data such as your IP address.</p>
     <p data-i18n="privacy.contact">To access, correct or delete data you have sent, message us on WhatsApp at +57 301 127 3406.</p>
+    <p data-i18n="v2.privacy.theme">The page remembers in your browser whether you chose a light or dark background.</p>
     <button class="button button--dark" type="button" data-privacy-close data-i18n="viewer.close">Close</button>
   </dialog>
 
@@ -286,9 +295,9 @@
     <symbol id="icon-rhombus" viewBox="0 0 100 112"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="18" y="18" width="64" height="64" rx="10" transform="rotate(45 50 50)"/><rect x="18" y="30" width="64" height="64" rx="10" transform="rotate(45 50 62)"/></g></symbol>
   </svg>
 
-  <script src="../js/translations.js?v=e5b38d4f"></script>
+  <script src="../js/translations.js?v=4e763447"></script>
   <script src="../js/gallery.js?v=55bdee56"></script>
   <script src="../js/main.js?v=0cfad82c"></script>
-  <script src="../js/version-2.js?v=c6b34ad0"></script>
+  <script src="../js/version-2.js?v=713362d2"></script>
 </body>
 </html>

@@ -30,10 +30,12 @@ function seoBlock(lang) {
     '@context': 'https://schema.org',
     '@type': 'Dentist',
     ...(site && { '@id': `${site}#consultorio`, url: site, logo: `${site}RodrigoRodelo-imagenes/guia-de-marca/copia-de-guia-de-marca-rodrigo-rodelo_icono.png`, image: `${site}RodrigoRodelo-imagenes/guia-de-marca/copia-de-guia-de-marca-rodrigo-rodelo_portada-redes.png` }),
-    name: 'Rodrigo Rodelo Advanced Dentistry',
+    name: 'Advanced Dentistry Rodrigo Rodelo',
     description: TRANSLATIONS[lang]['meta.description'],
     telephone: '+573011273406',
     address: { '@type': 'PostalAddress', streetAddress: 'Calle 35 # 8B-05, Edificio City Bank, piso 4, consultorio 4A', addressLocality: 'Cartagena', addressCountry: 'CO' },
+    geo: { '@type': 'GeoCoordinates', latitude: 10.4246241, longitude: -75.5473435 },
+    hasMap: 'https://www.google.com/maps?cid=6374489643559873780',
     openingHoursSpecification: [
       { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '18:00' },
       { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '08:00', closes: '12:00' }
