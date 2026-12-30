@@ -31,7 +31,7 @@ Vengo de Chile y me sentía vulnerable, pero acá me hicieron sentir tranquila y
 I come from Chile and was feeling vulnerable, but here they made me feel calm and supported from the very first moment. Without a doubt, a place I would fully recommend for its human warmth and professionalism.`
   },
   {
-    nombre: 'Felix C.', idioma: 'es',
+    nombre: 'Felix C.', estrellas: 5, idioma: 'es',
     texto: `Mi experiencia en la cita odontológica fue excelente. Desde la atención en la recepción hasta el trato del odontólogo, todo fue muy profesional y amable. Me explicaron cada procedimiento con claridad, el consultorio estaba impecable`,
     traduccion: `My experience at the dental appointment was excellent. From the service at reception to the way the dentist treated me, everything was very professional and kind. They explained each procedure to me clearly, the office was spotless`
   }
