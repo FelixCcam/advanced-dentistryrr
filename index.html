@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,500;0,600;1,300&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=c7ceb47c">
+  <link rel="stylesheet" href="css/styles.css?v=7cd3b0ea">
   <script>
     document.documentElement.classList.add('js');
     // Antes de pintar la página, para que no parpadee el fondo oscuro.
@@ -162,7 +162,15 @@
       </div>
     </section>
 
-    <section class="band" id="contacto">
+    <section class="band" id="opiniones">
+      <div class="wrap reviews">
+        <h2 class="headline"><span data-i18n="reviews.a">Lo que dicen</span> <em data-i18n="reviews.b">nuestros pacientes</em></h2>
+        <ul class="reviews__list" id="opiniones-lista" hidden></ul>
+        <a class="reviews__all" href="https://www.google.com/maps/place/Advanced+Dentistry+Rodrigo+Rodelo/@10.4246241,-75.5473435,17z/data=!4m8!3m7!1s0x8ef62f7b00000001:0x5876bc8eaccaecf4!8m2!3d10.4246241!4d-75.5473435!9m1!1b1!16s%2Fg%2F11sxy7f6tc" target="_blank" rel="noopener" data-i18n="reviews.all">Ver todas en Google</a>
+      </div>
+    </section>
+
+    <section class="band band--brand" id="contacto">
       <div class="wrap">
         <h2 class="headline"><span data-i18n="place.a">Aquí</span> <em data-i18n="place.b">te esperamos</em></h2>
         <div class="place">
@@ -188,7 +196,7 @@
       </div>
     </section>
 
-    <section class="band band--brand" id="preguntas">
+    <section class="band" id="preguntas">
       <div class="wrap faq-narrow faq">
         <h2 class="headline" data-i18n="faq.title">Preguntas frecuentes</h2>
         <div class="faq__list">
@@ -216,7 +224,7 @@
       </div>
     </section>
 
-    <section class="band ending">
+    <section class="band band--brand ending">
       <svg class="ending__mark" viewBox="0 0 100 112" aria-hidden="true"><rect pathLength="1" x="18" y="18" width="64" height="64" rx="10" transform="rotate(45 50 50)"/><rect pathLength="1" x="18" y="30" width="64" height="64" rx="10" transform="rotate(45 50 62)"/></svg>
       <h2 class="headline"><span data-i18n="end.a">Tu sonrisa te está esperando</span> <em data-i18n="end.b">en Cartagena</em></h2>
     </section>
@@ -301,9 +309,10 @@
     <symbol id="icon-rhombus" viewBox="0 0 100 112"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="18" y="18" width="64" height="64" rx="10" transform="rotate(45 50 50)"/><rect x="18" y="30" width="64" height="64" rx="10" transform="rotate(45 50 62)"/></g></symbol>
   </svg>
 
-  <script src="js/translations.js?v=6502fa32"></script>
+  <script src="js/translations.js?v=98c7547c"></script>
   <script src="js/gallery.js?v=55bdee56"></script>
-  <script src="js/main.js?v=87fb37a6"></script>
+  <script src="js/reviews.js?v=2591cfa3"></script>
+  <script src="js/main.js?v=f15d8297"></script>
   <script src="js/effects.js?v=5a175d51"></script>
 </body>
 </html>

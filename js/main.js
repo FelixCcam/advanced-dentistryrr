@@ -138,6 +138,26 @@
     gallery.replaceChildren(...WORKS.map(renderWork));
   }
 
+  /* Opiniones de Google */
+  function renderReview(review) {
+    const item = element('li', 'review');
+    const stars = element('p', 'review__stars', '★'.repeat(review.estrellas) + '☆'.repeat(5 - review.estrellas));
+    stars.setAttribute('role', 'img');
+    stars.setAttribute('aria-label', t('reviews.stars').replace('{n}', review.estrellas));
+    const translated = review.idioma !== lang && Boolean(review.traduccion);
+    const text = element('blockquote', 'review__text', translated ? review.traduccion : review.texto);
+    text.lang = translated ? lang : review.idioma;
+    item.append(
+      stars,
+      text,
+      element('p', 'review__name', review.nombre),
+      element('p', 'review__source', t(translated ? 'reviews.translated' : 'reviews.source'))
+    );
+    return item;
+  }
+  $('#opiniones-lista').replaceChildren(...REVIEWS.map(renderReview));
+  $('#opiniones-lista').hidden = REVIEWS.length === 0;
+
   /* Visor */
   const viewer = $('#visor');
   let current = null;
