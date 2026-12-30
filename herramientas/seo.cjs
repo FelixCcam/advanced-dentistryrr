@@ -3,10 +3,11 @@
     node herramientas/seo.cjs                        actualiza en/index.html y en/version-2.html
     node herramientas/seo.cjs https://midominio.com  además agrega las etiquetas
                                                      que dependen del dominio
-  Ejecutar de nuevo tras cambiar index.html, version-2.html, js/translations.js o el dominio.
+  Ejecutar de nuevo tras cambiar index.html, version-2.html, css, js, js/translations.js o el dominio.
 */
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const root = path.join(__dirname, '..');
 const file = (name) => path.join(root, name);
 const TRANSLATIONS = new Function(`${fs.readFileSync(file('js/translations.js'), 'utf8')}; return TRANSLATIONS;`)();
@@ -79,12 +80,23 @@ function toEnglish(html, page) {
   return replaceOnce(html, '<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- Generado por herramientas/seo.cjs. No editar a mano. -->');
 }
 
-const spanish = fs.readFileSync(file('index.html'), 'utf8');
+// Agrega a cada CSS y JS una marca según su contenido (?v=...), para que el navegador no use una copia vieja.
+function withVersions(html) {
+  return html.replace(/(src|href)="((?:css|js)\/[\w.-]+)(?:\?v=\w+)?"/g, (_, attribute, name) => {
+    const text = fs.readFileSync(file(name), 'utf8').replace(/\r\n/g, '\n');
+    const version = crypto.createHash('sha256').update(text).digest('hex').slice(0, 8);
+    return `${attribute}="${name}?v=${version}"`;
+  });
+}
+
+const spanish = withVersions(fs.readFileSync(file('index.html'), 'utf8'));
+const alternate = withVersions(fs.readFileSync(file('version-2.html'), 'utf8'));
 const english = withSeo(toEnglish(spanish, 'index.html'), 'en');
 fs.mkdirSync(file('en'), { recursive: true });
 fs.writeFileSync(file('index.html'), withSeo(spanish, 'es'));
 fs.writeFileSync(file('en/index.html'), english);
-fs.writeFileSync(file('en/version-2.html'), toEnglish(fs.readFileSync(file('version-2.html'), 'utf8'), 'version-2.html'));
+fs.writeFileSync(file('en/version-2.html'), toEnglish(alternate, 'version-2.html'));
+fs.writeFileSync(file('version-2.html'), alternate);
 
 if (site) {
   const alternates = `<xhtml:link rel="alternate" hreflang="es" href="${site}"/><xhtml:link rel="alternate" hreflang="en" href="${site}en/"/>`;
