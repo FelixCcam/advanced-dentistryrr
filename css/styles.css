@@ -365,6 +365,8 @@ em { font-style: normal; }
 .stage video { width: 100%; height: 100%; object-fit: cover; }
 .stage__lines { position: absolute; top: 50%; left: 50%; width: 130%; height: 260%; fill: none; stroke: var(--accent); stroke-width: .35; opacity: .55; transform: translate(-50%, -50%); }
 
+.opening .headline em { display: block; }
+
 /* Cartagena: el dibujo avanza con el desplazamiento (--p va de 0 a 1). */
 .city { --p: 1; display: grid; justify-items: center; padding: 2rem 1.25rem 5rem; text-align: center; overflow: hidden; }
 .city__drawing { width: min(100%, 800px); height: auto; overflow: visible; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
@@ -513,3 +515,20 @@ em { font-style: normal; }
   .place .map { height: 100%; min-height: 500px; grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .city__boat { transform: translateX(610px); } }
+
+/* Enlaces a las páginas de servicios */
+.card__links { display: grid; justify-items: center; margin-top: auto; }
+.card__links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; color: var(--ink); }
+
+/* Páginas de servicios */
+.service-top { padding: calc(76px + 2rem) 1.25rem clamp(2.5rem, 6vw, 4rem); text-align: center; }
+.service-top > p { max-width: 52ch; margin: 1.5rem auto 0; font-size: 1.1rem; color: var(--ink-soft); }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 .6rem; margin-bottom: 1.5rem; font-size: .92rem; color: var(--ink-soft); }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+.service { display: grid; gap: clamp(2.5rem, 6vw, 4rem); max-width: 760px; }
+.service p { margin-top: 1rem; color: var(--ink-soft); }
+.service ol { display: grid; gap: .9rem; margin: 1.25rem 0 0; padding-left: 1.6rem; }
+.service li::marker { font-weight: 600; color: var(--accent); }
+.service-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2rem; }
+.service-place { max-width: 760px; }
+.service-place .place__card { margin-top: 2rem; }
